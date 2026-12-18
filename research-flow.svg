@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1040" viewBox="0 0 1200 1040" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">The prompt stayed the same. The status document changed.</title>
+<desc id="chart-desc">The AI reads the saved status, gathers evidence and checks it. A failure prompts a retry or gap report. The next batch starts from updated records. A human decides at checkpoints. The original archive has 590 files. Of 4,097 accepted records, 51 are assessment profiles and 1,021 are skill links.</desc>
+<rect width="1200" height="1040" fill="#fbfaf4"/>
+<text x="40" y="41" fill="#a6331c" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">MATH PROFICIENCY PROJECT    /    KATE STAHNKE</text>
+<text x="40" y="97" fill="#142f29" font-family="Georgia, serif" font-size="41" letter-spacing="-1.4">The prompt stayed the same. The status document changed.</text>
+<text x="40" y="136" fill="#445d52" font-family="Arial, sans-serif" font-size="18" >I set the scope, the quality checks and the stopping points. Each new session could start with no memory of the last.</text>
+<g transform="translate(40 165)">
+<g id="batch-flow">
+<g transform="translate(0 4)">
+<rect x="1" y="1" width="298" height="174" rx="6" fill="#142f29"/>
+<g transform="translate(20 17)" fill="none" stroke="#f1ef92" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<rect x="1" y="3" width="32" height="24" rx="3"/>
+<path d="m8 10 5 5-5 5m9 0h9"/>
+</g>
+<text x="65" y="38" fill="#f1ef92" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">SAME PROMPT</text>
+<text x="21" y="82" fill="#fbfaf4" font-family="Georgia, serif" font-size="24" font-style="italic">Read the status</text>
+<text x="21" y="114" fill="#fbfaf4" font-family="Georgia, serif" font-size="24" font-style="italic">document. Start there.</text>
+<text x="21" y="151" fill="#d1ded5" font-family="Arial, sans-serif" font-size="14" >Shortened for clarity</text>
+</g>
+<g transform="translate(410 4)">
+<rect x="1" y="1" width="298" height="174" rx="6" fill="#e4efdf" stroke="#155746" stroke-width="1.4"/>
+<g transform="translate(20 17)" fill="none" stroke="#155746" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 1h15l7 7v22H6zM21 2v7h7M11 15h12m-12 5h12m-12 5h6"/>
+</g>
+<text x="65" y="38" fill="#155746" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">SAVED STATE</text>
+<text x="21" y="83" fill="#142f29" font-family="Georgia, serif" font-size="25" letter-spacing="-.5">Read the next goal</text>
+<text x="21" y="111" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >The status file lists completed</text>
+<text x="21" y="133" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >work, open gaps and the next</text>
+<text x="21" y="155" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >task or stopping point.</text>
+</g>
+<g transform="translate(820 4)">
+<rect x="1" y="1" width="298" height="174" rx="6" fill="#fffef9" stroke="#155746" stroke-width="1.4"/>
+<g transform="translate(20 17)" fill="none" stroke="#155746" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2 27V3h20v6M7 9h9m-9 5h5m-5 5h3"/>
+<circle cx="21" cy="19" r="8"/>
+<path d="m27 25 6 6"/>
+</g>
+<text x="65" y="38" fill="#155746" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">AI AGENTS</text>
+<text x="21" y="83" fill="#142f29" font-family="Georgia, serif" font-size="25" letter-spacing="-.5">Find the evidence</text>
+<text x="21" y="111" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >Archive files. Extract facts with</text>
+<text x="21" y="133" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >citations. Build test profiles and</text>
+<text x="21" y="155" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >link skills to state standards.</text>
+</g>
+<g transform="translate(820 312)">
+<rect x="1" y="1" width="298" height="174" rx="6" fill="#fffef9" stroke="#155746" stroke-width="1.4"/>
+<g transform="translate(20 17)" fill="none" stroke="#155746" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 5h9l4-3 4 3h9v11c0 7-6 12-13 15C10 28 4 23 4 16zM10 16l5 5 9-11"/>
+</g>
+<text x="65" y="38" fill="#155746" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">CODE + AI REVIEW</text>
+<text x="21" y="83" fill="#142f29" font-family="Georgia, serif" font-size="25" letter-spacing="-.5">Check the work</text>
+<text x="21" y="111" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >Code checks fields and citations.</text>
+<text x="21" y="133" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >A separate AI checks claims</text>
+<text x="21" y="155" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >against the source text.</text>
+</g>
+<g transform="translate(410 312)">
+<rect x="1" y="1" width="298" height="174" rx="6" fill="#e4efdf" stroke="#155746" stroke-width="1.4"/>
+<g transform="translate(20 17)" fill="none" stroke="#155746" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 3h23v22H4ZM9 29h23V8M9 9h12M9 15h6m-6 5h6M18 18l2 2 4-5"/>
+</g>
+<text x="65" y="38" fill="#155746" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">SAVED STATE</text>
+<text x="21" y="83" fill="#142f29" font-family="Georgia, serif" font-size="25" letter-spacing="-.5">Update the status file</text>
+<text x="21" y="111" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >Save accepted records. Log gaps</text>
+<text x="21" y="133" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >and write the next instruction</text>
+<text x="21" y="155" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >so a fresh session can resume.</text>
+</g>
+<g transform="translate(0 312)">
+<rect x="1" y="1" width="298" height="174" rx="6" fill="#faeee2" stroke="#a6331c" stroke-width="1.4"/>
+<g transform="translate(20 17)" fill="none" stroke="#a6331c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="13" cy="9" r="7"/>
+<path d="M1 29v-4c0-10 20-10 23-3m-6 3 5 5 10-12"/>
+</g>
+<text x="65" y="38" fill="#a6331c" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">HUMAN REVIEW</text>
+<text x="21" y="83" fill="#142f29" font-family="Georgia, serif" font-size="25" letter-spacing="-.5">Pause for my decision</text>
+<text x="21" y="111" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >I spot-check results, resolve</text>
+<text x="21" y="133" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >exceptions and decide whether</text>
+<text x="21" y="155" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >to start the next phase.</text>
+</g>
+<path d="M310 92H399" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(399 92) rotate(0)">
+<path d="M-8-6 0 0-8 6" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M720 92H809" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(809 92) rotate(0)">
+<path d="M-8-6 0 0-8 6" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M868 190V302" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(868 302) rotate(90)">
+<path d="M-8-6 0 0-8 6" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M1082 302V190" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<g transform="translate(1082 190) rotate(-90)">
+<path d="M-8-6 0 0-8 6" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="975" y="226" fill="#a6331c" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Failed check?</text>
+<text x="975" y="248" fill="#a6331c" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Fix and retry or</text>
+<text x="975" y="269" fill="#a6331c" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">record a gap.</text>
+<path d="M810 402H721" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(721 402) rotate(180)">
+<path d="M-8-6 0 0-8 6" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="765" y="388" fill="#155746" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Pass</text>
+<path d="M558 302V190" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(558 190) rotate(-90)">
+<path d="M-8-6 0 0-8 6" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="575" y="228" fill="#155746" font-family="Arial, sans-serif" font-size="15" font-weight="bold">More work in scope?</text>
+<text x="575" y="249" fill="#155746" font-family="Arial, sans-serif" font-size="15" >Start the next batch</text>
+<text x="575" y="270" fill="#155746" font-family="Arial, sans-serif" font-size="15" >automatically.</text>
+<path d="M400 402H311" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(311 402) rotate(180)">
+<path d="M-8-6 0 0-8 6" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="355" y="388" fill="#a6331c" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Checkpoint</text>
+<path d="M150 302V260Q150 248 162 248H443Q455 248 455 236V190" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(455 190) rotate(-90)">
+<path d="M-8-6 0 0-8 6" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="295" y="234" fill="#a6331c" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Resume only with my approval</text>
+</g>
+</g>
+<path d="M40 683H1160 M40 810H1160" stroke="#759083"/>
+<text x="40" y="716" fill="#155746" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">AFTER BATCH 38  /  CONTINUE</text>
+<text x="625" y="716" fill="#a6331c" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">AFTER BATCH 39  /  STOP</text>
+<text x="40" y="752" fill="#142f29" font-family="Georgia, serif" font-size="23" >“Execute batch 039”</text>
+<text x="625" y="752" fill="#142f29" font-family="Georgia, serif" font-size="21" >“NO AUTONOMOUS NEXT BATCH.”</text>
+<text x="40" y="784" fill="#445d52" font-family="Arial, sans-serif" font-size="16" >Check historical sources for New Mexico and West Virginia.</text>
+<text x="625" y="784" fill="#445d52" font-family="Arial, sans-serif" font-size="16" >Wait for my decision before starting another phase.</text>
+<path d="M592 705V790" stroke="#b1bdae"/>
+<text x="40" y="847" fill="#445d52" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">PROJECT TOTALS   /   DECEMBER 2026</text>
+<text x="40" y="905" fill="#155746" font-family="Georgia, serif" font-size="43" letter-spacing="-1.5">590</text>
+<text x="40" y="937" fill="#142f29" font-family="Arial, sans-serif" font-size="17" >files in the original archive</text>
+<text x="293" y="905" fill="#155746" font-family="Georgia, serif" font-size="43" letter-spacing="-1.5">4,097</text>
+<text x="293" y="937" fill="#142f29" font-family="Arial, sans-serif" font-size="17" >records passed checks</text>
+<text x="557" y="905" fill="#155746" font-family="Georgia, serif" font-size="43" letter-spacing="-1.5">50 states + DC</text>
+<text x="557" y="937" fill="#142f29" font-family="Arial, sans-serif" font-size="17" >with assessment profiles</text>
+<text x="890" y="905" fill="#155746" font-family="Georgia, serif" font-size="43" letter-spacing="-1.5">1,021</text>
+<text x="890" y="937" fill="#142f29" font-family="Arial, sans-serif" font-size="17" >skill links across six states</text>
+<path d="M263 867V940 M518 867V940 M847 867V940" stroke="#b1bdae"/>
+<text x="40" y="980" fill="#445d52" font-family="Arial, sans-serif" font-size="15" >Profiles and skill links are included in the record total. The source archive counts files separately.</text>
+<text x="40" y="1005" fill="#445d52" font-family="Arial, sans-serif" font-size="15" >The two instructions come from the source search. Checks varied by record type across the wider project.</text>
+</svg>

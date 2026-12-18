@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kate Stahnke’s case study of using AI to find, check and organize evidence about state math standards and proficiency.">
+<title>Math Proficiency Project · Kate Stahnke</title>
+<style>
+:root{--paper:#fbfaf4;--ink:#142f29;--pine:#134f42;--soft:#eef1e7;--muted:#4c635b;--rule:#c5cec1;--red:#ae381e;--yellow:#efec91;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.59 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;text-rendering:optimizeLegibility}
+html{scroll-padding-top:18px}
+::selection{background:#f2e99d;color:#142f29}
+:focus-visible{outline:3px solid #bd401d;outline-offset:5px}
+h1,h2,h3,p,dl,dd,figure,ol,ul{margin:0}
+h1,h2,h3{font:normal 1em/1.08 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(50px,5.3vw,79px);line-height:1.025}
+h2{font-size:clamp(36px,3.8vw,52px);margin-bottom:20px}
+h3{font-size:1.55rem;letter-spacing:-.02em;margin-bottom:10px}
+p+p{margin-top:1em}
+a{color:var(--pine);text-decoration-thickness:1px;text-underline-offset:.21em}
+a:hover{color:var(--red)}
+a[href^="https"]::after{content:" ↗";font: .85em var(--mono)}
+code{font-family:var(--mono);font-size:.85em;overflow-wrap:anywhere}
+.skip{position:absolute;top:-100px;z-index:1;background:white;padding:10px}
+.skip:focus{top:8px}
+.wrap{width:min(1150px,89%);margin:auto}
+.mono,.kicker,.folio,dt,.note-heading,.time,.result-label{font:600 12px/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.kicker{color:var(--red);margin-bottom:17px;display:flex;align-items:center;gap:11px}
+.kicker:before{display:inline-block;content:"";height:2px;width:26px;background:currentColor}
+header .wrap,nav,.brand,footer .wrap,.topline{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header .wrap{min-height:83px;border-bottom:1.5px solid var(--ink)}
+nav{gap:clamp(18px,3vw,39px)}
+header a{color:var(--ink);text-decoration:none;font-weight:560;font-size:14px}
+.brand{font:600 22px/1.15 var(--serif);letter-spacing:-.04em;gap:11px}
+.brand svg{width:36px;height:36px}
+.hero{display:grid;grid-template-columns:1.33fr 1fr;align-items:center;gap:6.2%;padding:clamp(44px,5vw,74px) 0 49px}
+.hero h1 em{color:var(--pine)}
+.hero .cta{margin-top:24px}
+.cta{font-size:15px;display:inline-flex;align-items:center;gap:24px;border-radius:3px;font-weight:600;line-height:1.25;text-decoration:none;color:white;background:var(--pine);padding:14px 20px}
+.cta span{font-size:18px}
+.cta:hover{color:white;background:var(--ink)}
+.grid-paper{background-color:#e3ecdf;background-image:linear-gradient(#65907c24 1px,transparent 1px),linear-gradient(90deg,#65907c24 1px,transparent 1px);background-size:23px 23px;background-position:center}
+.hero-art{position:relative;display:grid;place-items:center;aspect-ratio:1.1;padding:11% 10% 12%;isolation:isolate;container-type:inline-size;overflow:hidden}
+.hero-art .folio{position:absolute;top:4%;left:5%;color:#465e4c;font-size:clamp(10px,3cqw,12px)}
+.sheet{width:90%;position:relative;transform:rotate(-4deg);margin-top:4%;font-size:clamp(9px,3.15cqw,13px)}
+.sheet:before{content:"";position:absolute;inset:-1% -3% 1% 3%;background:#f2eedf;border:1px solid #99a594;transform:rotate(9deg);box-shadow:4px 6px 0 #143e2a12;z-index:-1}
+.sheet-content{background:#fffef9;border:1px solid #708778;padding:7.5%;box-shadow:3px 6px 0 #142f291c}
+.sheet .topline{font:600 .95em/1.3 var(--mono);gap:8px;letter-spacing:.065em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4%}
+.sheet-title{font:normal 1.95em/1.08 var(--serif);letter-spacing:-.025em;margin:7% 0 5%}
+.sheet .legend{border-block:1px solid #adb8a9;display:flex;justify-content:space-between;padding:3.5% 0;font:600 1.06em/1.3 var(--mono)}
+.big-num{display:table;margin:4% auto 3%;position:relative;font:normal 21cqw/1.1 var(--serif);letter-spacing:-.052em;font-variant-numeric:lining-nums}
+.big-num:before{content:"";position:absolute;inset:34% -4% 9%;background:var(--yellow);z-index:-1;transform:rotate(1deg)}
+.sheet-content{isolation:isolate}
+.big-num svg{position:absolute;top:-9%;left:-22%;width:146%;height:131%;overflow:visible}
+.smallprint{text-align:center;font-weight:500;font-size:1.18em;line-height:1.4}
+.tab{position:absolute;color:#fff;background:#b63918;top:23%;right:-10%;padding:.45em .75em;font:600 1.15em/1.35 var(--mono);box-shadow:1px 3px 0 #142f2924}
+figcaption,.small,.caption{font-size:14px;line-height:1.55;color:var(--muted)}
+.hero-art+.caption{margin-top:10px}
+.reach{display:grid;grid-template-columns:1fr 1.18fr 1.26fr 1fr;border-block:1px solid var(--ink);padding:22px 0;gap:0}
+.reach>div{padding-left:clamp(20px,3.4vw,48px);border-left:1px solid var(--rule)}
+.reach>div:first-child{padding:0;border:0}
+.reach strong{display:block;font:normal clamp(30px,3.6vw,44px)/1.1 var(--serif);letter-spacing:-.035em;color:var(--pine)}
+.reach span{font-size:15px}
+.coverage .caption{margin-top:11px}
+.origin{padding:clamp(24px,3vw,36px) 0;border-top:1px solid var(--rule)}
+.origin p{max-width:75ch}
+.process{padding:clamp(32px,4vw,58px) 0 24px;border-top:1px solid var(--rule)}
+.process h2{font-size:clamp(34px,3.35vw,46px);max-width:30ch;margin-bottom:15px}
+.process .flow-lead{max-width:74ch}
+.flow-art{display:block;width:100%;height:auto;margin:31px 0}
+.flow-list{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;list-style:none;padding:0}
+.checkpoint-examples{border-block:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;padding:22px 0}
+.checkpoint-examples>div:first-child{padding-right:23px}
+.checkpoint-examples>div+div{border-left:1px solid var(--rule);padding-left:30px}
+.checkpoint-examples .time{margin-bottom:9px}
+.checkpoint-examples>div+div .time{color:var(--red)}
+.checkpoint-examples h3{font-size:clamp(20px,2vw,25px);line-height:1.22;letter-spacing:-.018em;margin-bottom:8px}
+.flow-caption{display:flex;gap:10px 25px;justify-content:space-between;align-items:baseline;margin-top:14px;flex-wrap:wrap}
+@media(max-width:1120px){
+.flow-art{display:none}
+.flow-list{position:static;clip-path:none;width:auto;height:auto;overflow:visible;margin:24px 0;padding:0 0 0 20px}
+.flow-list .fp-step{position:relative;padding:12px 16px;background:var(--soft);border-left:3px solid var(--pine);font-size:15px;line-height:1.45}
+.flow-list .fp-step:not(.fp-start){margin-top:24px}
+.flow-list .fp-step:not(.fp-start)::before{content:"";position:absolute;left:18px;top:-22px;height:17px;border-left:1.5px solid var(--pine)}
+.flow-list .fp-step:not(.fp-start)::after{content:"";position:absolute;left:15px;top:-13px;width:6px;height:6px;border-bottom:1.5px solid var(--pine);border-right:1.5px solid var(--pine);transform:rotate(45deg)}
+.flow-list .fp-start{background:var(--ink);color:var(--paper);font:italic 20px/1.35 var(--serif)}
+.flow-list .fp-start .time{color:var(--yellow)}
+.flow-list .fp-step:not(.fp-start).fp-human::before{border-color:var(--red)}
+.flow-list .fp-step:not(.fp-start).fp-human::after{border-color:var(--red)}
+.flow-list .fp-human{background:#faeee2;border-color:var(--red)}
+.flow-list .fp-human .time{color:var(--red)}
+.flow-list .auto-tasks{position:relative;list-style:none;padding:0}
+.flow-list .auto-tasks::before{content:"";position:absolute;left:-20px;top:28px;bottom:28px;width:18px;border:2px solid var(--pine);border-right:none;border-radius:8px 0 0 8px}
+.flow-list .auto-tasks::after{content:"";position:absolute;left:-11px;top:25px;width:7px;height:7px;border-top:2px solid var(--pine);border-right:2px solid var(--pine);transform:rotate(45deg)}
+.flow-list strong{display:block;color:var(--pine);margin-top:6px}
+.flow-list .flag{color:var(--red)}
+}
+@media(max-width:735px){
+.checkpoint-examples{grid-template-columns:1fr;gap:17px;padding:18px 0}
+.checkpoint-examples>div:first-child{padding-right:0}
+.checkpoint-examples>div+div{border:0;padding:15px 0 0;border-top:1px solid var(--rule)}
+}
+@media print{
+.flow-list{display:none}
+.flow-art{display:block}
+.process{break-inside:avoid}
+.flow-caption a{display:none}
+}
+.chapter{padding:clamp(58px,6vw,90px) 0;display:grid;grid-template-columns: .86fr 1.14fr;column-gap:8%;row-gap:28px;align-items:start}
+.chapter+.chapter{border-top:1px solid var(--rule)}
+.chapter .lead{font:normal 21px/1.48 var(--serif);letter-spacing:-.01em}
+.chapter .left p+.small{margin-top:24px}
+.chapter .right{padding-top:7px}
+.log,.steps{list-style:none;padding:0}
+.log li{position:relative;padding:0 0 24px 30px;line-height:1.55}
+.log li:before{position:absolute;top:5px;left:0;content:"";width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--pine)}
+.log li:after{position:absolute;top:20px;left:6px;bottom:0;content:"";border-left:1px solid #8ca598}
+.log li:last-child{padding-bottom:0}
+.log li:last-child:before{background:var(--pine)}
+.log li:last-child:after{display:none}
+.time{display:block;margin-bottom:5px;color:var(--pine)}
+.sources{font-size:14px;display:flex;align-items:baseline;column-gap:25px;row-gap:10px;flex-wrap:wrap;margin-top:20px}
+details{font-size:15px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:24px;overflow-wrap:anywhere}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:15px;font-weight:600;list-style:none;color:var(--pine)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:normal 22px/1 var(--mono)}
+details[open]>summary:after{content:"−"}
+summary:hover{color:var(--red)}
+.more{padding:0 0 18px}
+dl{margin:13px 0}
+dl>div{display:grid;grid-template-columns:135px 1fr;gap:18px;padding:9px 0;border-top:1px solid var(--rule)}
+dt{font-size:11px;color:var(--muted);padding-top:3px}
+dd{min-width:0}
+.exercise{border:1px solid #a5b9a7;background:#eff3ea;padding:clamp(19px,2.8vw,34px)}
+.exercise .topline{gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:25px}
+.exercise .mono{font-size:11px;color:var(--muted)}
+.chooser{display:inline-flex;gap:4px}
+button{cursor:pointer;font:inherit;border:1px solid #8ca396;border-radius:3px;padding:7px 14px;color:var(--ink);background:#fffef9;font-weight:600;font-size:15px;min-height:42px}
+button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+button:hover{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.fracrow{display:grid;grid-template-columns:44px 1fr 52px;gap:13px;align-items:center;margin-bottom:12px;font:normal 23px/1.2 var(--serif)}
+.equiv{font:500 15px var(--mono);text-align:right}
+.strip{display:flex;gap:1px;background:#80978a;border:1px solid #6e897b;height:34px}
+.strip i{flex:1;background:#fffef9}
+.strip i.filled{background:var(--pine)}
+.strip i.extra{background:var(--red)}
+#answer{font-size:16px;margin-top:21px}
+.solution{border-top:1px solid #b3c4b5;margin-top:20px;padding-top:16px;line-height:1.5}
+.solution strong{color:var(--pine)}
+#reason{font-size:15px;margin-top:4px}
+.dist{height:13px;display:flex;gap:2px;margin:17px 0 8px}
+.dist i:nth-child(1){flex:581;background:var(--pine)}
+.dist i:nth-child(2){flex:433;background:#75a886}
+.dist i:nth-child(3){flex:7;background:var(--red)}
+.source-result{margin-top:23px;padding:18px 0 0;border-top:1px solid #9cb39d}
+.source-result .mono{display:block;color:var(--pine);margin-bottom:8px;font-size:11px}
+.source-result strong{font:normal 26px/1.2 var(--serif);letter-spacing:-.025em;display:block;margin:9px 0}
+.scope-row{margin-top:-32px;padding-top:32px}
+@media(max-width:800px){.chapter.scope-row{margin-top:0;padding-top:29px}}
+@media(max-width:360px){nav{gap:6px}nav a{font-size:12px}}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .kicker,.dark summary,.dark .time{color:var(--yellow)}
+.dark details,.dark .steps li{border-color:#658277}
+.dark .small{color:#d3e0d6}
+.dark a{color:inherit}
+.dark summary:hover,.dark a:hover{color:white}
+.dark :focus-visible{outline-color:var(--yellow)}
+.steps li{display:grid;grid-template-columns:110px 1fr;gap:12px;border-top:1px solid var(--rule);padding:17px 0}
+.steps li:first-child{border:0;padding-top:0}
+.steps .time{padding-top:3px}
+.dark h2{margin-bottom:26px}
+.calibration{display:flex;align-items:baseline;gap:8px;margin:22px 0 8px}
+.calibration b{font:normal 68px/1 var(--serif);color:var(--yellow);letter-spacing:-.05em}
+.calibration span{font:italic 26px var(--serif)}
+.run-note{margin-top:23px;padding:18px 20px;border-left:3px solid var(--pine);background:var(--soft);font-size:16px}
+.fellowship{background:#e3ecdf}
+.fellowship .chapter{padding-block:clamp(48px,6vw,80px)}
+.fellowship .steps li{grid-template-columns:26px 1fr;border-color:#afc0ad}
+.fellowship details{border-color:#afc0ad}
+.related{padding:35px 0;display:grid;grid-template-columns:.86fr 1.14fr;gap:8%;font-size:15px}
+.related h3{margin:0}
+footer .wrap{border-top:1px solid var(--ink);padding:24px 0;font-size:14px}
+@media(max-width:1000px){
+.hero{gap:4%;grid-template-columns:1.18fr 1fr}
+.reach>div{padding-left:18px}
+.reach span{font-size:14px}
+.chapter,.related{column-gap:5%}
+.steps li{grid-template-columns:84px 1fr}
+}
+@media(max-width:800px){
+.wrap{width:min(90%,640px)}
+header .wrap{align-items:start;flex-direction:column;gap:14px;padding:18px 0 14px}
+nav{justify-content:space-between;width:100%;gap:10px}
+.hero,.chapter,.related{grid-template-columns:1fr;gap:28px}
+.hero{padding:38px 0 30px}
+.hero h1{font-size:clamp(43px,8vw,62px)}
+.hero figure{max-width:480px;width:100%;margin:auto}
+.chapter{padding:44px 0}
+.chapter .right{padding-top:0}
+.reach{grid-template-columns:1fr 1fr;row-gap:19px;padding:19px 0}
+.reach>div:nth-child(odd){padding-left:0;border:none}
+.reach>div:nth-child(even){padding-left:20px}
+.reach strong{font-size:clamp(27px,5.8vw,37px)}
+.reach span{display:block;line-height:1.4;margin-top:4px;padding-right:6px}
+.chapter .lead{font-size:20px}
+.related{gap:12px}
+}
+@media(max-width:470px){
+body{font-size:16px}
+.brand{font-size:20px}
+nav a{font-size:clamp(11px,3.35vw,13px)}
+.kicker{font-size:11px;margin-bottom:14px}
+h1{letter-spacing:-.05em}
+h2{font-size:35px}
+.sheet{font-size:3.2cqw}
+.fracrow{gap:8px;grid-template-columns:37px 1fr 46px;font-size:20px}
+.equiv{font-size:14px}
+.strip{height:30px}
+.reach span{font-size:13px}
+.steps li,dl>div{grid-template-columns:1fr;gap:4px}
+.exercise .topline{align-items:flex-start;flex-direction:column}
+.sources{column-gap:15px}
+.caption,.small{font-size:13px}
+footer .wrap{gap:10px;flex-wrap:wrap}
+}
+@media print{
+body{font-size:11pt}
+.wrap{width:100%}
+nav,.cta,.chooser,.skip,footer{display:none}
+.hero,.chapter{padding:18pt 0}
+.hero h1{font-size:32pt}
+h2{font-size:24pt}
+.dark,.dark .time,.dark .kicker,.dark summary,.dark .small,.dark .calibration b{color:var(--ink);background:white}
+.strip,.hero-art,.dist{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+figure,li,h2,.exercise,details{break-inside:avoid}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the case study</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10v22h20M8 6v22h20M12 2h20v22H12z"/><path d="M16 8h12m-12 5h6" stroke-width="2"/><circle cx="26" cy="17" r="4.5" fill="#b63918" stroke="none"/></svg>Math Proficiency Project</a>
+    <nav aria-label="Case study"><a href="#search">Discovery</a><a href="#skill">Standards</a><a href="#method">Checks</a><a href="#runs">Automation</a><a href="#next">What’s next</a></nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="kicker">A case study by Kate Stahnke</div>
+        <h1>What does <em>“proficient”</em> mean in fourth-grade math?</h1>
+        <a class="cta" href="#origin">Follow the search <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure>
+        <div class="hero-art grid-paper" aria-hidden="true">
+          <span class="folio">Field notes &nbsp; / &nbsp; NV</span>
+          <div class="sheet">
+            <div class="sheet-content">
+              <div class="topline"><span>Nevada</span><span>2024–25</span></div>
+              <div class="sheet-title">School Performance<br>Framework Manual</div>
+              <div class="legend"><span>Math</span><span>Grade 4</span><span>Level 3</span></div>
+              <div class="big-num">2,485<svg viewBox="0 0 260 120" preserveAspectRatio="none" fill="none" stroke="#b63c20" stroke-linecap="round"><path d="M187 14 C113 -6 -1 16 8 65 S144 124 218 92 S247 2 140 9 C90 11 37 29 24 42" stroke-width="2.8"/><path d="M236 73 Q203 109 136 105" stroke-width="1.4"/></svg></div>
+              <div class="smallprint">The first score in Level 3</div>
+            </div>
+            <span class="tab">p. 74</span>
+          </div>
+        </div>
+        <figcaption class="caption">Nevada’s sample report had a placeholder. The score needed to meet fourth-grade math expectations turned up in a manual for rating schools. <a href="https://webapp-strapi-paas-prod-nde-001.azurewebsites.net/uploads/2024_2025_nspf_manual_1bb02d52af.pdf#page=75">See page 74</a></figcaption>
+      </figure>
+    </div>
+    <section class="origin" id="origin" aria-labelledby="origin-title">
+      <h2 class="kicker" id="origin-title">Why I started</h2>
+      <p>This project began when I read <a href="https://www.nytimes.com/2026/05/26/opinion/grades-school-test-scores.html">a May 26, 2026, opinion essay in <cite>The New York Times</cite></a>. Ariel Kalil and Derek Rury wrote, “Nearly nine in 10 parents in the United States believe that their child is performing at or above grade level in reading and math.”</p>
+      <p>I kept coming back to the words <em>grade level</em>. What does my state expect a child to know? And when a state reports that more children are proficient, how can a parent tell whether students learned more, the state changed the cutoff or the test itself changed?</p>
+      <p>Fable 5 had just been released, and I thought this would be a good way to test what it could do. Could it work through one state after another, find the right documents and show me where each answer came from? How far could it get on its own?</p>
+      <p>I knew this would take a lot of data. I figured that once I’d tracked it all down, I’d be able to make an apples-to-apples comparison of math proficiency standards across states.</p>
+      <p>I ended up with apples, oranges, avocados, peaches… States used different tests and scoring scales. Even the word <em>proficient</em> meant different things from state to state. Lining up the scores couldn’t tell me which state expected more of a fourth grader.</p>
+      <p>So the project changed. I started looking for anything that could connect one state’s standards to another’s.</p>
+      <p><a href="#process">Keep reading to learn what I found. <span aria-hidden="true">↓</span></a></p>
+    </section>
+    <section class="process" id="process" aria-labelledby="flow-heading">
+      <div class="kicker">How the research ran</div>
+      <h2 id="flow-heading">The prompt stayed the same. The status document changed.</h2>
+      <p class="flow-lead">I set the scope, the quality checks and the stopping points. Each time I started a new session, I pointed the AI to the same status document. It could pick up the work even with no memory of our last conversation.</p>
+      <figure>
+        <svg class="flow-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 492" aria-hidden="true" focusable="false">
+        <g id="batch-flow">
+        <g transform="translate(0 4)">
+        <rect x="1" y="1" width="298" height="174" rx="6" fill="#142f29"/>
+        <g transform="translate(20 17)" fill="none" stroke="#f1ef92" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1" y="3" width="32" height="24" rx="3"/>
+        <path d="m8 10 5 5-5 5m9 0h9"/>
+        </g>
+        <text x="65" y="38" fill="#f1ef92" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">SAME PROMPT</text>
+        <text x="21" y="82" fill="#fbfaf4" font-family="Georgia, serif" font-size="24" font-style="italic">Read the status</text>
+        <text x="21" y="114" fill="#fbfaf4" font-family="Georgia, serif" font-size="24" font-style="italic">document. Start there.</text>
+        <text x="21" y="151" fill="#d1ded5" font-family="Arial, sans-serif" font-size="14" >Shortened for clarity</text>
+        </g>
+        <g transform="translate(410 4)">
+        <rect x="1" y="1" width="298" height="174" rx="6" fill="#e4efdf" stroke="#155746" stroke-width="1.4"/>
+        <g transform="translate(20 17)" fill="none" stroke="#155746" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 1h15l7 7v22H6zM21 2v7h7M11 15h12m-12 5h12m-12 5h6"/>
+        </g>
+        <text x="65" y="38" fill="#155746" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">SAVED STATE</text>
+        <text x="21" y="83" fill="#142f29" font-family="Georgia, serif" font-size="25" letter-spacing="-.5">Read the next goal</text>
+        <text x="21" y="111" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >The status file lists completed</text>
+        <text x="21" y="133" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >work, open gaps and the next</text>
+        <text x="21" y="155" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >task or stopping point.</text>
+        </g>
+        <g transform="translate(820 4)">
+        <rect x="1" y="1" width="298" height="174" rx="6" fill="#fffef9" stroke="#155746" stroke-width="1.4"/>
+        <g transform="translate(20 17)" fill="none" stroke="#155746" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 27V3h20v6M7 9h9m-9 5h5m-5 5h3"/>
+        <circle cx="21" cy="19" r="8"/>
+        <path d="m27 25 6 6"/>
+        </g>
+        <text x="65" y="38" fill="#155746" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">AI AGENTS</text>
+        <text x="21" y="83" fill="#142f29" font-family="Georgia, serif" font-size="25" letter-spacing="-.5">Find the evidence</text>
+        <text x="21" y="111" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >Archive files. Extract facts with</text>
+        <text x="21" y="133" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >citations. Build test profiles and</text>
+        <text x="21" y="155" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >link skills to state standards.</text>
+        </g>
+        <g transform="translate(820 312)">
+        <rect x="1" y="1" width="298" height="174" rx="6" fill="#fffef9" stroke="#155746" stroke-width="1.4"/>
+        <g transform="translate(20 17)" fill="none" stroke="#155746" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5h9l4-3 4 3h9v11c0 7-6 12-13 15C10 28 4 23 4 16zM10 16l5 5 9-11"/>
+        </g>
+        <text x="65" y="38" fill="#155746" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">CODE + AI REVIEW</text>
+        <text x="21" y="83" fill="#142f29" font-family="Georgia, serif" font-size="25" letter-spacing="-.5">Check the work</text>
+        <text x="21" y="111" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >Code checks fields and citations.</text>
+        <text x="21" y="133" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >A separate AI checks claims</text>
+        <text x="21" y="155" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >against the source text.</text>
+        </g>
+        <g transform="translate(410 312)">
+        <rect x="1" y="1" width="298" height="174" rx="6" fill="#e4efdf" stroke="#155746" stroke-width="1.4"/>
+        <g transform="translate(20 17)" fill="none" stroke="#155746" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 3h23v22H4ZM9 29h23V8M9 9h12M9 15h6m-6 5h6M18 18l2 2 4-5"/>
+        </g>
+        <text x="65" y="38" fill="#155746" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">SAVED STATE</text>
+        <text x="21" y="83" fill="#142f29" font-family="Georgia, serif" font-size="25" letter-spacing="-.5">Update the status file</text>
+        <text x="21" y="111" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >Save accepted records. Log gaps</text>
+        <text x="21" y="133" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >and write the next instruction</text>
+        <text x="21" y="155" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >so a fresh session can resume.</text>
+        </g>
+        <g transform="translate(0 312)">
+        <rect x="1" y="1" width="298" height="174" rx="6" fill="#faeee2" stroke="#a6331c" stroke-width="1.4"/>
+        <g transform="translate(20 17)" fill="none" stroke="#a6331c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="13" cy="9" r="7"/>
+        <path d="M1 29v-4c0-10 20-10 23-3m-6 3 5 5 10-12"/>
+        </g>
+        <text x="65" y="38" fill="#a6331c" font-family="Menlo, monospace" font-size="12" font-weight="bold" letter-spacing="1.2">HUMAN REVIEW</text>
+        <text x="21" y="83" fill="#142f29" font-family="Georgia, serif" font-size="25" letter-spacing="-.5">Pause for my decision</text>
+        <text x="21" y="111" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >I spot-check results, resolve</text>
+        <text x="21" y="133" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >exceptions and decide whether</text>
+        <text x="21" y="155" fill="#142f29" font-family="Arial, sans-serif" font-size="16" >to start the next phase.</text>
+        </g>
+        <path d="M310 92H399" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        <g transform="translate(399 92) rotate(0)">
+        <path d="M-8-6 0 0-8 6" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <path d="M720 92H809" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        <g transform="translate(809 92) rotate(0)">
+        <path d="M-8-6 0 0-8 6" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <path d="M868 190V302" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        <g transform="translate(868 302) rotate(90)">
+        <path d="M-8-6 0 0-8 6" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <path d="M1082 302V190" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+        <g transform="translate(1082 190) rotate(-90)">
+        <path d="M-8-6 0 0-8 6" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <text x="975" y="226" fill="#a6331c" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Failed check?</text>
+        <text x="975" y="248" fill="#a6331c" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Fix and retry or</text>
+        <text x="975" y="269" fill="#a6331c" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">record a gap.</text>
+        <path d="M810 402H721" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        <g transform="translate(721 402) rotate(180)">
+        <path d="M-8-6 0 0-8 6" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <text x="765" y="388" fill="#155746" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Pass</text>
+        <path d="M558 302V190" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        <g transform="translate(558 190) rotate(-90)">
+        <path d="M-8-6 0 0-8 6" fill="none" stroke="#155746" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <text x="575" y="228" fill="#155746" font-family="Arial, sans-serif" font-size="15" font-weight="bold">More work in scope?</text>
+        <text x="575" y="249" fill="#155746" font-family="Arial, sans-serif" font-size="15" >Start the next batch</text>
+        <text x="575" y="270" fill="#155746" font-family="Arial, sans-serif" font-size="15" >automatically.</text>
+        <path d="M400 402H311" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        <g transform="translate(311 402) rotate(180)">
+        <path d="M-8-6 0 0-8 6" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <text x="355" y="388" fill="#a6331c" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Checkpoint</text>
+        <path d="M150 302V260Q150 248 162 248H443Q455 248 455 236V190" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        <g transform="translate(455 190) rotate(-90)">
+        <path d="M-8-6 0 0-8 6" fill="none" stroke="#a6331c" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+        </g>
+        <text x="295" y="234" fill="#a6331c" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Resume only with my approval</text>
+        </g>
+        </svg>
+        <div class="flow-list">
+          <div class="fp-step fp-start"><span class="time">Same prompt · shortened</span>Read the status document. Start there.</div>
+          <ol class="auto-tasks">
+            <li class="fp-step"><span class="time">Read the saved state</span>The status file lists completed work, open gaps and the next task or stopping point.</li>
+            <li class="fp-step"><span class="time">AI agents · Find the evidence</span>Archive files. Extract facts with citations. Build test profiles and link skills to state standards.</li>
+            <li class="fp-step"><span class="time">Code and AI · Check the work</span>Code checks fields and citations. A separate AI checks claims against the source text.<strong class="flag">Failed check? Return to the source, fix and retry, or log the gap.</strong></li>
+            <li class="fp-step"><span class="time">Update the status file</span>Save accepted records, log gaps and write the next instruction.<strong>More work in scope? Start the next batch automatically from the updated file.</strong></li>
+          </ol>
+          <div class="fp-step fp-human"><span class="time">Checkpoint · Pause for my decision</span>I spot-check results, resolve exceptions and decide whether to start the next phase. A restart alone can’t authorize more work.</div>
+        </div>
+        <div class="checkpoint-examples">
+          <div>
+            <span class="time">After batch 38 · Continue</span>
+            <h3>“Execute batch 039”</h3>
+            <p class="small">Check historical sources for New Mexico and West Virginia.</p>
+          </div>
+          <div>
+            <span class="time">After batch 39 · Stop</span>
+            <h3>“NO AUTONOMOUS NEXT BATCH.”</h3>
+            <p class="small">Wait for my decision before starting another phase.</p>
+          </div>
+        </div>
+        <figcaption class="flow-caption">
+          <span>Two entries from <code>docs/goal_status.md</code> during source discovery. Checks varied by record type.</span>
+          <a href="research-flow.svg">Open the full diagram <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    </section>
+    <div class="coverage" aria-label="Research coverage">
+      <div class="reach">
+        <div><strong>590</strong><span>files in the original archive</span></div>
+        <div><strong>4,097</strong><span>records passed project checks</span></div>
+        <div><strong>50 states + DC</strong><span>with assessment profiles</span></div>
+        <div><strong>1,021</strong><span>skill links across six states</span></div>
+      </div>
+      <p class="caption">Private research collection · December 2026. The 4,097 records include the assessment profiles, skill links, original examples and documented gaps. The archive count measures files separately.</p>
+    </div>
+    <section class="chapter" id="search">
+      <div class="left">
+        <div class="kicker">01 &nbsp; Discovery &nbsp; / &nbsp; Nevada</div>
+        <h2>What score did Nevada consider proficient in fourth-grade math?</h2>
+        <p class="lead">I started by looking for the lowest math score each state counted as proficient. I wanted to see where states drew that line and how it changed over time.</p>
+        <p>For Nevada, I needed the state’s own table showing where Level 3 began on the 2024–25 Smarter Balanced math test for fourth graders. Several states used the same test, so it was easy to turn up another state’s table.</p>
+        <p>I had the agents start with state education sites and follow leads into technical reports and archives. For each finding, they recorded the publisher, test, grade and year, along with the page and table a reader could check.</p>
+      </div>
+      <div class="right">
+        <h3>What if the first search comes up empty?</h3>
+        <ol class="log">
+          <li><span class="time">June 11, 2026 · First search</span>The state’s sample score report used placeholders. A link to an older technical manual failed. The search recorded a gap and moved on.</li>
+          <li><span class="time">June 12 · Return to the gap</span>While looking for historical scores, the AI agents found a table in section 9 of Nevada’s 2024–25 school performance manual. The math table sits just below the one for English.</li>
+          <li><span class="time">Check against the source</span>Two independent readings agreed. A fourth grader met Nevada’s math standard at <strong>2,485</strong> scaled points, the start of Level 3. The same threshold appeared in two earlier editions. The project kept the history of the unsuccessful search.</li>
+        </ol>
+        <div class="sources"><a href="https://webapp-strapi-paas-prod-nde-001.azurewebsites.net/uploads/2024_2025_nspf_manual_1bb02d52af.pdf#page=75">Open the table</a><a href="https://doe.nv.gov/offices/office-of-assessment-data-and-accountability-management-adam/accountability/nspf/manuals/">Browse Nevada’s manuals</a></div>
+        <p class="run-note">Here’s where my original plan ran into trouble. Nevada’s cutoff was 2,485. The <a href="https://www.doe.mass.edu/mcas/tech/2024-technical-report.pdf#page=67">2024 Massachusetts MCAS report</a> put it at 500. The tests used different scales, so the larger number couldn’t tell me which state expected more.</p>
+        <details>
+          <summary>Inspect the record</summary>
+          <div class="more">
+            <p>This shortened view combines two records. One describes the score. The other identifies the source file and stores a fingerprint so I can tell if the file changes.</p>
+            <dl>
+              <div><dt>Publisher</dt><dd>Nevada Department of Education</dd></div>
+              <div><dt>Document</dt><dd><a href="https://webapp-strapi-paas-prod-nde-001.azurewebsites.net/uploads/2024_2025_nspf_manual_1bb02d52af.pdf#page=75">Nevada School Performance Framework Manual, 2024–25</a></dd></div>
+              <div><dt>Assessment</dt><dd>Smarter Balanced summative assessment · Grade 4 mathematics</dd></div>
+              <div><dt>Location</dt><dd>Section 9 · printed page 74 (PDF page 75) · Summative Achievement Level Cut Scores · Math · row 4 · Level 3</dd></div>
+              <div><dt>Value</dt><dd>2,485 scaled points, lower boundary of Level 3</dd></div>
+              <div><dt>Review</dt><dd>Two independent extractions agreed on the numbers.</dd></div>
+              <div><dt>Archived</dt><dd>June 12, 2026 · The fingerprint below identifies the original download from Nevada Report Card.</dd></div>
+              <div><dt>SHA-256</dt><dd><code>0170481d31432f0efa1288f70fa869d388267a419a05430d7442c1982f331d24</code></dd></div>
+            </dl>
+            <p>A scale score only has meaning on its own scale. This record cannot place a classroom quiz on that scale.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="chapter" id="skill">
+      <div class="left">
+        <div class="kicker">02 &nbsp; Massachusetts and Virginia</div>
+        <h2>What difference can one digit make?</h2>
+        <p class="lead">One connection I found was a skill. Both states ask fourth graders to compare two fractions and explain how they know which is greater.</p>
+        <p>Then I looked at <em>which fractions</em>. Massachusetts lists the denominators in a heading above the standard. Virginia allows denominators up to 12. Try changing 5/8 to 5/7.</p>
+        <p>Now I could tell a parent exactly where the two states’ expectations overlapped and where they differed. I could also show them the line in each document that led me there.</p>
+        <div class="sources"><a href="https://www.doe.mass.edu/frameworks/search/Map.aspx?ST_CODE=Mathematics.4.NF.A.02">Massachusetts 4.NF.A.2</a><a href="https://www.doe.virginia.gov/home/showpublisheddocument/48908/638741650017470000#page=31">Virginia 4.NS.3(d)</a><a href="https://www.doe.mass.edu/mcas/student/2023/grade4/math-q4.pdf#page=1">See scored work from Massachusetts</a></div>
+      </div>
+      <div class="right">
+        <div class="exercise">
+          <div class="topline">
+            <span class="mono">Try both versions</span>
+            <div class="chooser" role="group" aria-label="Select the first fraction">
+              <button type="button" aria-pressed="true" data-denom="8">5/8</button>
+              <button type="button" aria-pressed="false" data-denom="7">5/7</button>
+            </div>
+          </div>
+          <h3>Which is greater? How do you know?</h3>
+          <p class="small" style="margin-bottom:20px">Both bars represent the same whole.</p>
+          <div aria-hidden="true">
+            <div class="fracrow"><span id="lhs">5/8</span><span class="strip" id="upper"></span><span class="equiv" id="first">15/24</span></div>
+            <div class="fracrow"><span>2/3</span><span class="strip" id="lower"></span><span class="equiv" id="second">16/24</span></div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="answer">5/8 &lt; 2/3. Divide each bar into 24 equal parts. Five eighths fills 15 parts and two thirds fills 16.</p>
+            <div class="solution">
+              <strong id="status">This question fits both states’ standards.</strong>
+              <p id="reason">Massachusetts lists 8 and 3. Both are within Virginia’s limit of 12.</p>
+            </div>
+          </div>
+        </div>
+        <p class="caption" style="margin-top:10px">The 5/8 problem comes from the project’s practice set. The 5/7 version is an illustration for this page. Both are practice questions.</p>
+        <details>
+          <summary>How the project arrived at a partial match</summary>
+          <div class="more">
+            <p>One AI pass read the PDF text. Another read the page visually. Both captured the statement and the heading on <a href="https://www.doe.mass.edu/frameworks/math/2017-06.pdf#page=48">page 48 of the 2017 Massachusetts framework</a>.</p>
+            <p>The heading lists 2, 3, 4, 5, 6, 8, 10, 12 and 100. These limits apply to the fractions in the question. Using twenty-fourths to explain the answer is a solution strategy.</p>
+            <p>Two AI proposals for linking the Massachusetts standard to the skill “compare any two fractions” disagreed. The final record calls it a partial match because the skill is broader than the state’s list. Virginia’s limit of 12 also makes its match partial, for a different reason.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <div class="chapter scope-row">
+      <div>
+        <h3>How often was the match partial?</h3>
+        <p>Across the six states, more than half the links were partial. Each one needed a reason a reader could check.</p>
+      </div>
+      <div>
+        <div class="dist" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="small"><strong>581</strong> partial matches &nbsp; · &nbsp; <strong>433</strong> exact matches &nbsp; · &nbsp; <strong>7</strong> differences in rigor</p>
+        <p class="small">The project organizes 201 skills into 44 topics, with a practice question for each skill. The 1,021 links cover grades 3–8 in California, Florida, Massachusetts, New York, Texas and Virginia.</p>
+      </div>
+    </div>
+  </div>
+  <div class="dark">
+    <section class="chapter wrap" id="method">
+      <div class="left">
+        <div class="kicker">03 &nbsp; Verification</div>
+        <h2>What did the checks catch?</h2>
+        <p class="lead">In Florida, the records included important clarifications from the state. The saved excerpts left those lines out. A reader following the citation couldn’t verify the whole claim.</p>
+        <p>That happened in <strong>101 of 223</strong> standards. A script added the missing lines from the source. When the check ran again, all 223 had supporting excerpts.</p>
+      </div>
+      <div class="right">
+        <ul class="steps">
+          <li><span class="time">AI agents</span><div>Located documents, extracted statements and proposed links to skills. For the Massachusetts example, Claude made independent passes.</div></li>
+          <li><span class="time">Code</span><div>Checked required fields, traced citations to saved files and flagged conflicts between a grade and its standard code.</div></li>
+          <li><span class="time">AI review</span><div>Codex, a model from a different family, compared claims against the cited text using written criteria.</div></li>
+          <li><span class="time">My role</span><div>I set the research questions and review rules, spot-checked results and decided what to do when the evidence didn’t fit our categories.</div></li>
+        </ul>
+        <p class="small">This describes the standards work. Other records, including the Nevada score table, followed their own checks.</p>
+        <div class="calibration"><b>91</b><span>of 96</span></div>
+        <p>The AI reviewer agreed with human judgments on 91 of 96 calibration cases. That measures agreement on a test set. Accuracy across the full collection remains unknown.</p>
+        <details>
+          <summary>What happened in the other five cases?</summary>
+          <div class="more">
+            <p>In the November 2026 check, the reviewer rejected one valid record and accepted two deliberately flawed ones. It rejected two others as expected but disagreed about whether the quotation supported them.</p>
+            <p>One missed error was small enough to fit in a comma. A plain-language rewrite moved punctuation in a sentence about measuring angles. It silently chose one reading of an ambiguous instruction.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+  <section class="chapter wrap" id="runs">
+    <div class="left">
+      <div class="kicker">04 &nbsp; Automation</div>
+      <h2>What could keep running while I was away?</h2>
+      <p class="lead">I gave the agents a queue of questions, a way to record gaps and explicit instructions for when to stop.</p>
+      <p>Each batch recorded which documents the agents found, which checks they ran and what remained open. A new session could read that saved project state and resume the work with no memory of the previous session.</p>
+      <div class="run-note">
+        <strong>26 batches from June 11 to 13</strong>
+        <p class="small" style="margin-top:5px">These 2026 timestamps mark completed batches across several sessions. They include time between sessions.</p>
+      </div>
+    </div>
+    <div class="right">
+      <ol class="log">
+        <li><span class="time">June 11 · 9:55 pm ET · Batch 14</span>After I approved the historical search, the first batch recorded earlier proficiency thresholds for Florida, Illinois and Texas.</li>
+        <li><span class="time">June 12 · 2:23 am ET · Batch 20</span>The Nevada search closed the gap left open that evening.</li>
+        <li><span class="time">June 12 · 9:55 pm ET · Batch 37</span>After a session ended mid-batch, work resumed from saved drafts. A second pass checked the numbers for Maine, Iowa and DC.</li>
+        <li><span class="time">June 13 · 7:35 am ET · Batch 39</span>The historical search reached its planned stopping point and waited for my direction.</li>
+      </ol>
+      <details open>
+        <summary>July 7 · A separate run from California to Florida</summary>
+        <div class="more">
+          <p>Once California’s standards passed the checks I’d set, the process moved on to Florida automatically. It stopped there with two standards that didn’t fit the skill list.</p>
+          <p><strong>I added one skill.</strong> Calculating the mean, median, mode or range of a data set was a distinct ability missing from the list. <a href="https://www.fldoe.org/core/fileparse.php/18736/urlt/StandardsMathematics.pdf#page=70">Florida MA.5.DP.1.2</a></p>
+          <p><strong>I left one gap.</strong> The system recommended a new skill for applying arithmetic to real-world data. I disagreed. We already covered the arithmetic. The data supplied the setting. <a href="https://www.fldoe.org/core/fileparse.php/18736/urlt/StandardsMathematics.pdf#page=59">Florida MA.4.DP.1.3</a></p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <div class="fellowship">
+    <section class="chapter wrap" id="next">
+      <div class="left">
+        <div class="kicker">05 &nbsp; A teacher’s next question</div>
+        <h2>How did other fourth graders do?</h2>
+        <p class="lead">I can show a teacher where a question fits in the standards. To show how other children answered it, I need a different kind of evidence.</p>
+        <div class="source-result">
+          <span class="mono">New example for this page · Outside the project counts</span>
+          <p>Massachusetts released a four-point question about comparing fractions in 2023. It tests the same standard as our practice problem. Look at the heading over the statewide results.</p>
+          <strong>Students earned 46% of the possible points.</strong>
+          <p>The table doesn’t tell us how many students got full credit. The percentage belongs to that particular question and the way it was scored.</p>
+          <div class="sources"><a href="https://www.doe.mass.edu/mcas/student/2023/grade4/math-q4.pdf#page=1">Grade 4 MCAS · Question 4</a><a href="https://profiles.doe.mass.edu/mcas/mcasitems2.aspx?fycode=2023&amp;grade=04&amp;linkid=4&amp;orgcode=00000000&amp;orgtypecode=5&amp;subjectcode=MTH">State results · Row 4</a></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="kicker">Proposed Mozilla Fellowship work</div>
+        <h3>Imagine a teacher building her own quiz.</h3>
+        <p style="margin-bottom:18px">I want teachers to bring trustworthy benchmarks into tools they choose or build. I’d use the search and review process to connect released questions to scoring guides, published results and reuse terms.</p>
+        <ol class="steps">
+          <li><span class="time">01</span><div>She picks a released question she can reuse. Her tool shows who answered it, when they took it and how the publisher calculated the result.</div></li>
+          <li><span class="time">02</span><div>She changes a written response to multiple choice. Her tool explains why the original result can’t serve as a benchmark for the edited question.</div></li>
+          <li><span class="time">03</span><div>She keeps her own quiz score. One shared question cannot turn the whole quiz into a national percentile.</div></li>
+        </ol>
+        <details>
+          <summary>What I’d build and share</summary>
+          <div class="more">
+            <p>I’d start with fourth-grade math from the National Assessment of Educational Progress (NAEP) and selected states. I’d check reuse terms source by source, have people verify numbers and publish what others can use.</p>
+            <p>I’d share open data, rules for when a comparison is supported, and tools for builders, including a data file, an API and a Model Context Protocol (MCP) server with instructions for coding assistants.</p>
+            <p>I’d work with educators and school teams on a way to contribute evidence while keeping student work at school.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+  <aside class="wrap related" aria-label="Related work">
+    <div><div class="kicker">Related work</div><h3><a href="https://kate.github.io/open-benchmark-lookup/">Open Benchmark Lookup</a></h3></div>
+    <p>My separate prototype shows how a test score converts and when a comparison lacks support. I used one record from this project to check four Massachusetts achievement levels and their ranges. The state workbook supplied all 110 conversion rows. <a href="https://github.com/kate/open-benchmark-lookup/blob/main/METHODS.md#relation-to-the-larger-dataset">Read the methods</a></p>
+  </aside>
+</main>
+<footer><div class="wrap"><span>Math Proficiency Project &nbsp; · &nbsp; <a href="https://github.com/kate">Kate Stahnke</a></span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+const get = id => document.getElementById(id);
+const buttons = document.querySelectorAll('[data-denom]');
+function draw(id, filled, total, overlap) {
+  const frag = document.createDocumentFragment();
+  for (let i=0; i<total; i++) {
+    const segment = document.createElement('i');
+    if (i<filled) segment.className = i<overlap ? 'filled' : 'extra';
+    frag.append(segment);
+  }
+  get(id).replaceChildren(frag);
+}
+function compare(denom) {
+  const total=denom*3, a=5*3, b=denom*2;
+  const fitsBoth = denom===8;
+  buttons.forEach(btn=>btn.setAttribute('aria-pressed', String(+btn.dataset.denom===denom)));
+  get('lhs').textContent='5/'+denom;
+  get('first').textContent=a+'/'+total;
+  get('second').textContent=b+'/'+total;
+  draw('upper',a,total,b);
+  draw('lower',b,total,a);
+  get('answer').textContent='5/'+denom+(a<b?' < ':' > ')+'2/3. Divide each bar into '+total+' equal parts. '+(fitsBoth?'Five eighths':'Five sevenths')+' fills '+a+' parts and two thirds fills '+b+'.';
+  get('status').textContent=fitsBoth?'This question fits both states’ standards.':'Virginia includes sevenths. Massachusetts doesn’t list them.';
+  get('reason').textContent=fitsBoth?'Massachusetts lists 8 and 3. Both are within Virginia’s limit of 12.':'Seven falls within Virginia’s limit of 12. The Massachusetts list goes from 6 straight to 8.';
+}
+buttons.forEach(btn=>btn.addEventListener('click',()=>compare(+btn.dataset.denom)));
+compare(8);
+</script>
+</body>
+</html>
